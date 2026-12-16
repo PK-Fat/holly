@@ -34,6 +34,7 @@ import org.stypox.dicio.skills.joke.JokeInfo
 import org.stypox.dicio.skills.flashlight.FlashlightInfo
 import javax.inject.Inject
 import javax.inject.Singleton
+import org.stypox.dicio.skills.todoist.TodoistInfo
 
 @Singleton
 class SkillHandler @Inject constructor(
@@ -58,6 +59,7 @@ class SkillHandler @Inject constructor(
         TranslationInfo,
         NotifyInfo,
         FlashlightInfo,
+        TodoistInfo,
     )
 
     private val fallbackSkillInfoList = listOf(

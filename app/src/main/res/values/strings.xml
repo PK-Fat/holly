@@ -281,4 +281,12 @@
     <string name="about_privacy_title">Privacy policy</string>
     <string name="about_privacy_description">Holly connects to external services only when a skill is expected to do so, or to download machine learning models during setup. All speech processing is performed locally on-device, and most skills can be used offline.</string>
     <string name="about_privacy_link" translatable="false">https://stypox.org/dicio-privacy-policy.html</string>
+    <string name="skill_name_todoist">Todoist</string>
+    <string name="skill_sentence_example_todoist">Add buy cat food tomorrow to Todoist</string>
+    <string name="skill_todoist_added">Added %1$s to Todoist</string>
+    <string name="skill_todoist_added_due">Added %1$s to Todoist, due %2$s</string>
+    <string name="skill_todoist_nothing_to_add">I didn\'t catch what to add</string>
+    <string name="skill_todoist_no_token">Holly doesn\'t have a Todoist token yet</string>
+    <string name="skill_todoist_bad_token">Todoist rejected Holly\'s token</string>
+    <string name="skill_todoist_rejected">Todoist returned error %1$d</string>
 </resources>

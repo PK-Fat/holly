@@ -134,3 +134,11 @@ skills:
             type: string
           - id: target
             type: string
+
+  - id: todoist
+    specificity: high
+    sentences:
+      - id: add
+        captures:
+          - id: task
+            type: string

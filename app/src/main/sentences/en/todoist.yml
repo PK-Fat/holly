@@ -1,0 +1,7 @@
+# Holly: "add a task to Todoist" patterns.
+# Everything captured as .task. is sent to Todoist Quick Add unchanged,
+# so dates like "tomorrow at 3" or "every Monday" are parsed by Todoist itself.
+add:
+  - add|put .task. to|on|in my? todoist|(to do ist)|(to doist)|(to do list)|(task list)|tasks
+  - (new|create a?) task .task.
+  - remind me to .task.

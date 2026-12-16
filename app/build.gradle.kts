@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.eclipse.jgit.api.Git
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.stypox.dicio.unicodeCldrPlugin.UnicodeCldrLanguagesTask
@@ -25,6 +26,11 @@ plugins {
     alias(libs.plugins.dicio.unicode.cldr.plugin)
 }
 
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 android {
     namespace = "org.stypox.dicio"
     compileSdk = libs.versions.compileSdk.get().toInt()
@@ -35,6 +41,7 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 19
         versionName = "4.2"
+        buildConfigField("String", "TODOIST_TOKEN", "\"${localProperties.getProperty("todoist.token", "")}\"")
         testInstrumentationRunner = "org.stypox.dicio.CustomTestRunner"
 
         vectorDrawables.useSupportLibrary = true
