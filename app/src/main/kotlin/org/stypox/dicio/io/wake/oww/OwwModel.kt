@@ -13,6 +13,9 @@ class OwwModel(
     private val embInterpreter: Interpreter
     private val wakeInterpreter: Interpreter
 
+    // whether the wake model takes [1,96,16] instead of [1,16,96], see processFrame()
+    private val isWakeInputFlipped: Boolean
+
     private var accumulatedMelOutputs: Array<Array<FloatArray>> = Array(EMB_INPUT_COUNT) { arrayOf() }
     private var accumulatedEmbOutputs: Array<FloatArray> = Array(WAKE_INPUT_COUNT) { floatArrayOf() }
 
@@ -35,6 +38,9 @@ class OwwModel(
             embInterpreter.close()
             throw t
         }
+
+        isWakeInputFlipped = wakeInterpreter.getInputTensor(0).shape()
+            .contentEquals(intArrayOf(1, EMB_FEATURE_SIZE, WAKE_INPUT_COUNT))
     }
 
     fun processFrame(audio: FloatArray): Float {
@@ -82,7 +88,15 @@ class OwwModel(
             }
 
             val wakeOutput = FloatArray(1)
-            wakeInterpreter.run(arrayOf(accumulatedEmbOutputs), arrayOf(wakeOutput))
+            // custom wake words converted with onnx2tf have the two dimensions of the input swapped
+            val wakeInput = if (isWakeInputFlipped) {
+                Array(EMB_FEATURE_SIZE) { feature ->
+                    FloatArray(WAKE_INPUT_COUNT) { i -> accumulatedEmbOutputs[i][feature] }
+                }
+            } else {
+                accumulatedEmbOutputs
+            }
+            wakeInterpreter.run(arrayOf(wakeInput), arrayOf(wakeOutput))
             return wakeOutput[0]
         }
     }

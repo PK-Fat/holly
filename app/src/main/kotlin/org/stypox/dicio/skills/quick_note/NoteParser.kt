@@ -132,7 +132,8 @@ object NoteParser {
     private val WHITESPACE = Regex("\\s+")
 
     private val TRIGGER = regex(
-        "^(please )?((add|make|take|create|write( down)?|start|save|leave|jot down) (me )?" +
+        // the recognizer sometimes hears a small word before the command, e.g. "the add a note"
+        "^((the|a|and|so|uh|um|ok|okay|hey|holly|please) )*((add|make|take|create|write( down)?|start|save|leave|jot down) (me )?" +
                 "((a|an|another|the) )?|new |quick )?(new )?(quick )?note( to self)?\\b[,:]?"
     )
     private val VAULT =
