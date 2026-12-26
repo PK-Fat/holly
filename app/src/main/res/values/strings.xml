@@ -268,19 +268,16 @@
     <string name="about_description">Multilanguage, local and libre voice assistant</string>
     <string name="about_repository_title">Source code repository</string>
     <string name="about_repository_description">Holly is free and open source, licensed under GPLv3</string>
-    <string name="about_repository_link" translatable="false">https://github.com/Stypox/dicio-android</string>
-    <string name="about_wiki_title">Documentation</string>
-    <string name="about_wiki_description">Looking for general information, configuration guides, troubleshooting tips, and more? Check out our wiki!</string>
-    <string name="about_wiki_link">https://dicio.stypox.org/</string>
+    <string name="about_repository_link" translatable="false">https://github.com/PK-Fat/holly</string>
+    <string name="about_dicio_title">Based on Dicio</string>
+    <string name="about_dicio_description">Holly is a fork of the Android Dicio assistant, which is developed by volunteers around the world</string>
+    <string name="about_dicio_link" translatable="false">https://github.com/DicioTeam/dicio-android</string>
     <string name="about_issues_title">Found a bug?</string>
     <string name="about_issues_description">Feel free to request new features or report broken things (remember to attach logs)</string>
-    <string name="about_issues_link" translatable="false">https://github.com/Stypox/dicio-android/issues</string>
-    <string name="about_contributing_title">Contributing</string>
-    <string name="about_contributing_description">Holly is developed by volunteers around the world. You can help out too by contributing code improvements, translations and even new skills!</string>
-    <string name="about_contributing_link" translatable="false">https://github.com/Stypox/dicio-android#contributing</string>
+    <string name="about_issues_link" translatable="false">https://github.com/PK-Fat/holly/issues</string>
     <string name="about_privacy_title">Privacy policy</string>
     <string name="about_privacy_description">Holly connects to external services only when a skill is expected to do so, or to download machine learning models during setup. All speech processing is performed locally on-device, and most skills can be used offline.</string>
-    <string name="about_privacy_link" translatable="false">https://stypox.org/dicio-privacy-policy.html</string>
+    <string name="about_privacy_link" translatable="false">https://github.com/PK-Fat/holly/blob/HEAD/PRIVACY.md</string>
     <string name="skill_name_todoist">Todoist</string>
     <string name="skill_sentence_example_todoist">Add buy cat food tomorrow to Todoist</string>
     <string name="skill_todoist_added">Added %1$s to Todoist</string>

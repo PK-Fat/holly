@@ -3,7 +3,7 @@ import org.eclipse.jgit.api.Git
 import java.io.FileInputStream
 import java.util.Properties
 
-rootProject.name = "Dicio"
+rootProject.name = "Holly"
 include(":app")
 include(":skill")
 // we use includeBuild here since the plugins are compile-time dependencies

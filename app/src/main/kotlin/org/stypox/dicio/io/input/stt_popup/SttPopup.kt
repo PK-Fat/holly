@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -205,8 +206,11 @@ private fun SttPopupTextField(
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val fontStyle = MaterialTheme.typography.titleLarge
-        .copy(textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
+    val fontStyle = MaterialTheme.typography.titleLarge.copy(
+        textAlign = TextAlign.Center,
+        fontWeight = FontWeight.Normal,
+        fontFamily = FontFamily.Default,
+    )
 
     TextField(
         value = value,

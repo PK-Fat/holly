@@ -1,32 +1,23 @@
 # Meta folder
 
-This folder contains files related to the dicio-android repository that do not really have something to do with the Android app itself, for example assets used in the README or logo projects.
+Files about the project that are not part of the Android app itself, such as the graphics used in the README.
 
-## The colors used for the logo
+# Style Guide
 
-- `#006800` dark green foreground
-- `#daec21` light green background
+- colors
+	- `#d43c3d` (Red)
+	- `#1874e5` (Blue)
+	- `#f7f0e0` (White)
+	- `#0e0e0f` (Black)
+- font
+	- Cooper Black, only for headers, titles & banners
+	- regular text uses the system default
 
-## Generating the launcher icon
+Cooper Black can't be redistributed, so the app and the banner use Caprasimo, an openly licensed font made to stand in for it.
 
-The launcher icon can be generated using [IconKitchen](https://icon.kitchen). These are the parameters that were used. Things that are different from defaults were highlighted.
-- **Icon: Image**, then drop `logo.png` on the area that appears or select it from the filesystem
-- Scaling: Center
-- Mask: none
-- **Effect: Drop shadow**
-- **Padding: 17%**
-- Background type: Color
-- **Background color: `#daec21`** from above
-- Texture: None
-- Badge: none
-- Filename: none (defaults to `ic_launcher`)
-- **Shape: Squircle**
-- Themed: no
+## Where the style is used in the app
 
-## Generating the STT popup icon
-
-These are the IconKitchen parameters:
-- **Icon: Clipart**, then search and select the `record_voice_over` icon
-- **Color: `#006800`** from above
-- **Filename: `ic_stt_popup`**
-- everything else is the same as the launcher icon (starting from *Effect*)
+- colors: `app/src/main/kotlin/org/stypox/dicio/ui/theme/Color.kt`
+- title font: `app/src/main/res/font/holly_title.ttf`
+- Holly herself: `app/src/main/res/drawable-nodpi/holly.png`
+- launcher icons: `app/src/main/res/mipmap-*/`

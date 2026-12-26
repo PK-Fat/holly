@@ -39,8 +39,8 @@ android {
         applicationId = "net.pkfat.holly"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 19
-        versionName = "4.2"
+        versionCode = 20
+        versionName = "0.1.0"
         buildConfigField("String", "TODOIST_TOKEN", "\"${localProperties.getProperty("todoist.token", "")}\"")
         testInstrumentationRunner = "org.stypox.dicio.CustomTestRunner"
 
@@ -57,14 +57,16 @@ android {
             applicationIdSuffix = ".$normalizedGitBranch"
             versionNameSuffix = "-$normalizedGitBranch"
 
-            val isScreenshotTest = (project.findProperty("android.testInstrumentationRunnerArguments.class") as? String)
-                ?.contains("creenshot") == true
-            if (!isScreenshotTest) {
-                // only change the app name if we are not taking screenshots
-                resValue("string", "app_name", "Dicio-${gitBranch()}")
+            // needed by shortcuts.xml
+            resValue("string", "application_id", "net.pkfat.holly.$normalizedGitBranch")
+
+            if (gitBranch() != "holly") {
+                // builds of other branches are installed as separate apps, so tell them apart
+                resValue("string", "app_name", "Holly-${gitBranch()}")
             }
         }
         release {
+            resValue("string", "application_id", "net.pkfat.holly")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -142,7 +144,7 @@ dependencies {
     // Desugaring
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    // Dicio own libraries
+    // Libraries made by the Dicio project
     implementation(libs.dicio.numbers)
     implementation(project(":skill"))
 

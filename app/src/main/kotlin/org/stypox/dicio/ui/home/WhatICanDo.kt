@@ -18,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -31,6 +30,7 @@ import org.dicio.skill.skill.SkillInfo
 import org.stypox.dicio.R
 import org.stypox.dicio.eval.SkillHandler
 import org.stypox.dicio.ui.theme.AppTheme
+import org.stypox.dicio.ui.theme.HollyBlue
 import org.stypox.dicio.ui.util.SkillInfoPreviews
 
 @Composable
@@ -190,7 +190,7 @@ private fun SkillIconsPreview() {
             Icon(
                 painter = skill.icon(),
                 contentDescription = null,
-                tint = Color(0xFF6D9861),
+                tint = HollyBlue,
                 modifier = Modifier.size(36.dp)
             )
         }

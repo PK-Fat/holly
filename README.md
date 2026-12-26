@@ -1,33 +1,29 @@
-# Dicio assistant
-
-Dicio is a *free and open source* **voice assistant** running on Android. It supports many different **skills** and input/output methods, and it provides both **speech** and **graphical** feedback to a question. It interprets user input and (when possible) generates user output entirely **on-device**, providing privacy by design. It has **multilanguage** support, and is currently available in these languages: Czech, Dutch, English, French, German, Greek, Italian, Polish, Russian, Slovenian, Spanish, Swedish, Turkish and Ukrainian. Open to contributions :-D
-
 <p align="center">
-    <img width="80" alt="Dicio logo" src="./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
-    &emsp;
-    <a href="https://f-droid.org/packages/org.stypox.dicio">
-        <img width="206" alt="Get it on F-Droid" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png">
-    </a>
-    <a href="https://github.com/Stypox/dicio-android/releases">
-        <img width="206" alt="Get it on GitHub" src="./meta/get-it-on-github.png">
-    </a>
-    <a href="https://github.com/DicioTeam/dicio-android/issues/464">
-        <img width="206" alt="Get it on Play Store" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png">
-    </a>
+    <img alt="Holly" src="./meta/banner.png">
 </p>
 
-## Screenshots
+# Holly
 
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/0.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/0.png)
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png)
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png)
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png)
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png)
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png)
+Holly is a fork of the Android Dicio assistant
+https://github.com/DicioTeam/dicio-android
+
+Holly is love. Holly is life. Holly is all your dreams & desires. Holly is better than you.
+
+_A production of The Ministry of Digital Affairs_
 
 ## Skills
 
-Currently Dicio answers questions about:
+### Holly's own
+
+These skills only work in English for now.
+
+- **Todoist**: adds tasks to Todoist, due dates included - _Add buy cat food tomorrow to Todoist_
+- **calendar**: adds events to the calendars on your phone, and reads them back before saving - _On the Recovery calendar add the event dinner with Jenn on September 4th at 7 PM_
+- **quick notes**: saves Markdown notes and lists to a folder you choose, such as an Obsidian vault - _Add a note with the following list: eggs, bacon, sausage_
+- **cancel**: drops what you were saying, or lets you say it again - _Never mind_, _Start over_
+
+### From Dicio
+
 - **search**: looks up information on **DuckDuckGo** (and in the future more engines) - _Search for Dicio_
 - **weather**: collects weather information from **OpenWeatherMap** - _What's the weather like?_
 - **lyrics**: shows **Genius** lyrics for songs - _What's the song that goes we will we will rock you?_
@@ -44,28 +40,37 @@ Currently Dicio answers questions about:
 - **notifications**: reads all notifications currently in the status bar - _What are my notifications?_
 - **flashlight**: turn on/off the phone flashlight - _Turn on the flashlight_
 
+Holly is **multilanguage** like Dicio: Czech, Dutch, English, French, German, Greek, Italian, Polish, Russian, Slovenian, Spanish, Swedish, Turkish and Ukrainian.
+
 ## Speech to text
 
-Dicio uses [Vosk](https://github.com/alphacep/vosk-api/) as its speech to text (`STT`) engine. In order to be able to run on every phone small models are employed, weighing `~50MB`. The download from [here](https://alphacephei.com/vosk/models) starts automatically whenever needed, so the app language can be changed seamlessly.
+Holly uses [Vosk](https://github.com/alphacep/vosk-api/) as its speech to text (`STT`) engine, so your voice is understood **on your device** and never sent anywhere. In order to be able to run on every phone small models are employed, weighing `~50MB`. The download from [here](https://alphacephei.com/vosk/models) starts automatically whenever needed, so the app language can be changed seamlessly.
 
-## Wake Word
+## Wake word
 
-Dicio uses [OpenWakeWord](https://github.com/dscripka/openWakeWord) for wake word support, and by defaults it listens for the _Hey Dicio_ keyword. If you would like to use a different keyword, you can download other `.tflite` models from [Open Wake Word](https://github.com/dscripka/openWakeWord/releases/tag/v0.5.1) or from [this collection](https://github.com/fwartner/home-assistant-wakewords-collection). Then head to `Settings > Input and output methods > Import custom wake word` and select the `.tflite` model you downloaded. Alternatively, you can train a wake word model for a keyword of your choice by following this [Jupiter Notebook](https://github.com/dscripka/openWakeWord/blob/main/notebooks/automatic_model_training.ipynb) with this [configuration](meta/openwakeword_training_config.yml).
+Holly uses [OpenWakeWord](https://github.com/dscripka/openWakeWord) for wake word support. A _Hey Holly_ model is not trained yet, so out of the box she still answers to Dicio's _Hey Dicio_.
 
-## Contributing
+If you would like to use a different keyword, you can download other `.tflite` models from [OpenWakeWord](https://github.com/dscripka/openWakeWord/releases/tag/v0.5.1) or from [this collection](https://github.com/fwartner/home-assistant-wakewords-collection). Then head to `Settings > Input and output methods > Import custom wake word` and select the `.tflite` model you downloaded.
 
-Dicio's code is **not only here**! The repository with the *compiler for sentences* language files is at [`dicio-sentences-compiler`](https://github.com/Stypox/dicio-sentences-compiler), the *number parser and formatter* is at [`dicio-numbers`](https://github.com/Stypox/dicio-numbers) and the code for evaluating matching algorithms is at [`dicio-evaluation`](https://github.com/Stypox/dicio-evaluation).
+## Building
 
-When contributing keep in mind that other people may have **needs** and **views different** than yours, so please *respect* them. For any question feel free to contact the project team at [@Stypox](https://github.com/Stypox).
+Open the project in Android Studio and run it. For the Todoist skill, first add your Todoist API token (in Todoist, under `Settings > Integrations > Developer`) to `local.properties`:
 
-### Matrix room for communication
+```properties
+todoist.token=YOUR_TOKEN
+```
 
-The **#dicio** channel on *Matrix* is available to get in touch with the developers: [#dicio:matrix.org](https://matrix.to/#/#dicio:matrix.org). Some convenient Matrix clients, available both for phone and desktop, are listed at that link.
+> [!WARNING]
+> The token is built into the APK. Never share an APK that was built with your token.
 
-### Translating
+The calendars that Holly may write to are listed in [`HollyCalendars.kt`](app/src/main/kotlin/org/stypox/dicio/skills/calendar/HollyCalendars.kt).
 
-If you want to translate Dicio to a new language, follow the **steps** listed in the documentation: https://dicio.stypox.org/translating.html
+## Credits
 
-### Adding skills
+Holly would not exist without [Dicio](https://github.com/DicioTeam/dicio-android), made by [Stypox](https://github.com/Stypox) and contributors from around the world. She also relies on their [`dicio-sentences-compiler`](https://github.com/Stypox/dicio-sentences-compiler) and [`dicio-numbers`](https://github.com/Stypox/dicio-numbers) libraries. If you want to contribute new languages or general improvements, consider contributing them to Dicio, so that everyone benefits.
 
-If you want to add a new skill, or improve an existing one, check out the guide in the documentation: https://dicio.stypox.org/adding_skill.html
+Titles use [Caprasimo](https://github.com/docrepair-fonts/caprasimo-fonts), licensed under the [SIL Open Font License](app/src/main/assets/Caprasimo-font-license.txt).
+
+## License
+
+Holly is free and open source, licensed under the [GNU GPLv3](LICENSE), just like Dicio.

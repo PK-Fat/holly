@@ -7,20 +7,16 @@ on:
       - main
     paths-ignore:
       - 'README.md'
-      - 'fastlane/**'
       - 'meta/**'
       - '.github/**/*.md'
-      - '.github/FUNDING.yml'
       - '.github/ISSUE_TEMPLATE/**'
   push:
     branches:
       - main
     paths-ignore:
       - 'README.md'
-      - 'fastlane/**'
       - 'meta/**'
       - '.github/**/*.md'
-      - '.github/FUNDING.yml'
       - '.github/ISSUE_TEMPLATE/**'
 
 jobs:

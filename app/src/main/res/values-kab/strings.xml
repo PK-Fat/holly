@@ -51,7 +51,6 @@
     <string name="skill_translation_auto">Awurman</string>
     <string name="skill_notify_messages_separator">,</string>
     <string name="about">Ɣef</string>
-    <string name="about_contributing_title">Attekki</string>
     <string name="skill_fallback_name_text">Izen s uḍris</string>
     <string name="skill_open_opening">Tullya %1$s…</string>
     <string name="about_version">%1$s (%2$d)</string>
@@ -70,5 +69,5 @@
     <string name="pref_language_system">Seqdec tutlayt n unagraw</string>
     <string name="skill_navigation_navigating_to">Tunigin ɣer %1$s</string>
     <string name="wake_word_setup_title">Swel awal n usermed</string>
-    <string name="wake_service_label">Tanfa n wawal n usermed n Dicio</string>
+    <string name="wake_service_label">Tanfa n wawal n usermed n Holly</string>
 </resources>
