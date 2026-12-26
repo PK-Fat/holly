@@ -1,5 +1,8 @@
 yes:
-  - yes|(for sure)|certainly|(go for it)|affirmative|proceed|continue|(lets|(let s) go)
+  - yes|yeah|yep|yup|sure|correct|okay|ok|(that s|is? right|correct)|(for sure)|certainly|(go for it)|(go ahead)|affirmative|proceed|continue|(lets|(let s) go) please?
+  - yes|yeah|yep|yup|sure|okay|ok? (add|save|do it|that)|(sounds|looks good)|(that s|is? right|correct) please?
 
 no:
-  - no|dont|(don t)|(do not)|stop|quit|negative
+  - no|nope|nah|dont|(don t)|(do not)|stop|quit|cancel|negative|wrong|(never mind)|nevermind (thanks|(thank you))?
+  - no|nope|nah|please? (don t)|dont|(do not) (add|save|do it|that)?
+  - no|nope|nah? (cancel it|that)|(that s|is? wrong|(not right))

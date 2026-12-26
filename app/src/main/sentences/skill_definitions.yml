@@ -142,3 +142,23 @@ skills:
         captures:
           - id: task
             type: string
+
+  - id: calendar
+    specificity: high
+    sentences:
+      - id: add
+        captures:
+          - id: event
+            type: string
+          - id: calendar
+            type: string
+          - id: rest
+            type: string
+
+  - id: quick_note
+    specificity: high
+    sentences:
+      - id: add
+        captures:
+          - id: note
+            type: string

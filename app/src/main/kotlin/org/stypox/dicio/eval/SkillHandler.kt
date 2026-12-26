@@ -17,6 +17,8 @@ import org.stypox.dicio.di.SkillContextInternal
 import org.stypox.dicio.settings.datastore.UserSettings
 import org.stypox.dicio.settings.datastore.UserSettingsModule
 import org.stypox.dicio.skills.calculator.CalculatorInfo
+import org.stypox.dicio.skills.calendar.CalendarInfo
+import org.stypox.dicio.skills.cancel.CancelInfo
 import org.stypox.dicio.skills.current_time.CurrentTimeInfo
 import org.stypox.dicio.skills.fallback.text.TextFallbackInfo
 import org.stypox.dicio.skills.listening.ListeningInfo
@@ -25,6 +27,7 @@ import org.stypox.dicio.skills.media.MediaInfo
 import org.stypox.dicio.skills.navigation.NavigationInfo
 import org.stypox.dicio.skills.notify.NotifyInfo
 import org.stypox.dicio.skills.open.OpenInfo
+import org.stypox.dicio.skills.quick_note.QuickNoteInfo
 import org.stypox.dicio.skills.search.SearchInfo
 import org.stypox.dicio.skills.telephone.TelephoneInfo
 import org.stypox.dicio.skills.timer.TimerInfo
@@ -44,6 +47,7 @@ class SkillHandler @Inject constructor(
 ) {
     // TODO improve id handling (maybe just use an int that can point to an Android resource)
     val allSkillInfoList = listOf(
+        CancelInfo, // must be first, see CancelSkill
         WeatherInfo,
         SearchInfo,
         LyricsInfo,
@@ -60,6 +64,8 @@ class SkillHandler @Inject constructor(
         NotifyInfo,
         FlashlightInfo,
         TodoistInfo,
+        CalendarInfo,
+        QuickNoteInfo,
     )
 
     private val fallbackSkillInfoList = listOf(

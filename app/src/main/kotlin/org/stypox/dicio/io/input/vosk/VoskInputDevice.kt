@@ -356,6 +356,7 @@ class VoskInputDevice(
                 val model = Model(modelDirectory.absolutePath)
                 val recognizer = Recognizer(model, SAMPLE_RATE)
                 recognizer.setMaxAlternatives(ALTERNATIVE_COUNT)
+                recognizer.setWords(true) // to know where the pauses are, see SpeechDetails
                 speechService = SpeechService(recognizer, SAMPLE_RATE)
             } catch (e: IOException) {
                 Log.e(TAG, "Can't load Vosk model", e)

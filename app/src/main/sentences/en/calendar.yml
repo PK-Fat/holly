@@ -1,0 +1,9 @@
+# Holly: "add an event" patterns.
+# These only decide that a sentence is about adding an event. The title, date, time, reminder and
+# calendar are taken apart in EventParser.kt, and the calendars and their nicknames are listed in
+# HollyCalendars.kt.
+add:
+  - (on|to|in my|the? .calendar.? calendar)? add|put|create|make|schedule|book|(set up?) a|an|the|another? new? (all day)? event .event.
+  - (on|to|in my|the? .calendar.? calendar) add|put|create|make|schedule|book|(set up?) .event.
+  - add|put|create|make|schedule|book .event. on|to|in|onto my|the? .calendar.? calendar .rest.?
+  - schedule|(new event) .event.

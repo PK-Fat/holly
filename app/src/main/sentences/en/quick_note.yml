@@ -1,0 +1,7 @@
+# Holly: "add a note" patterns.
+# These only decide that a sentence is about a note. The title, list items and text are taken
+# apart in NoteParser.kt.
+add:
+  - add|make|take|create|(write down?)|start|save|leave|(jot down) me? a|an|another|the? new? quick? note .note.?
+  - new|quick note .note.?
+  - note (to self)|that|to? .note.
