@@ -1,5 +1,9 @@
 current:
-  - (what|how is|s)|whats the weather like? (in|on .where.)?
+  - (what|how is|s)|whats the weather like? (right now)|currently|outside|today? (in|on .where.)? (right now)|currently|outside|today?
   - weather (in|on? .where.)?
+  - (what|how is|s)|whats the? current weather (in|on .where.)?
+  - (what|how is|s)|whats the? current|outside? temperature|temp like? (right now)|currently|outside|today? (in|on .where.)? (right now)?
+  - current|outside? temperature|temp (in|on .where.)?
+  - how cold|cool|warm|hot is it (right now)|outside? (in|on .where.)? (right now)?
   - how is it outside
   - is it cold|cool|warm|hot|sunny|rainy|raining (in|on .where.)|outside?

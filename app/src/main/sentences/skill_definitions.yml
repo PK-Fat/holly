@@ -162,3 +162,8 @@ skills:
         captures:
           - id: note
             type: string
+
+  - id: weawow
+    specificity: high
+    sentences:
+      - id: show

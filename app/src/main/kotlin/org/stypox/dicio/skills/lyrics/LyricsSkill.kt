@@ -1,6 +1,8 @@
 package org.stypox.dicio.skills.lyrics
 
 import org.dicio.skill.context.SkillContext
+import org.dicio.skill.skill.AlwaysWorstScore
+import org.dicio.skill.skill.Score
 import org.dicio.skill.skill.SkillInfo
 import org.dicio.skill.skill.SkillOutput
 import org.dicio.skill.standard.StandardRecognizerData
@@ -18,6 +20,14 @@ import java.util.regex.Pattern
 
 class LyricsSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerData<Lyrics>)
     : StandardRecognizerSkill<Lyrics>(correspondingSkillInfo, data) {
+
+    override fun score(ctx: SkillContext, input: String): Pair<Score, Lyrics> {
+        val (score, data) = super.score(ctx, input)
+        // "what's the song that goes..." is so similar to any "what's the..." that this skill would
+        // be used for questions that have nothing to do with songs
+        val isAboutSongs = ctx.sentencesLanguage != "en" || SONG_WORDS.containsMatchIn(input)
+        return Pair(if (isAboutSongs) score else AlwaysWorstScore, data)
+    }
 
     /**
      * This connects to Genius to get lyrics information.
@@ -54,6 +64,8 @@ class LyricsSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerDat
     }
 
     companion object {
+        private val SONG_WORDS =
+            Regex("\\b(sing|sings|singing|song|songs|lyrics?|text)\\b", RegexOption.IGNORE_CASE)
         // replace "songs" with "multi" to get all kinds of results and not just songs
         private const val GENIUS_SEARCH_URL = "https://genius.com/api/search/songs?q="
         private const val GENIUS_LYRICS_URL = "https://genius.com/songs/"

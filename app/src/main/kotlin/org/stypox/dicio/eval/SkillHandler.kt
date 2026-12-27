@@ -33,6 +33,7 @@ import org.stypox.dicio.skills.telephone.TelephoneInfo
 import org.stypox.dicio.skills.timer.TimerInfo
 import org.stypox.dicio.skills.translation.TranslationInfo
 import org.stypox.dicio.skills.weather.WeatherInfo
+import org.stypox.dicio.skills.weawow.WeawowInfo
 import org.stypox.dicio.skills.joke.JokeInfo
 import org.stypox.dicio.skills.flashlight.FlashlightInfo
 import javax.inject.Inject
@@ -66,6 +67,7 @@ class SkillHandler @Inject constructor(
         TodoistInfo,
         CalendarInfo,
         QuickNoteInfo,
+        WeawowInfo,
     )
 
     private val fallbackSkillInfoList = listOf(

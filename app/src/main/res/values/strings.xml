@@ -316,4 +316,14 @@
     <string name="skill_sentence_example_cancel">Never mind</string>
     <string name="skill_cancel_canceled">OK, canceled</string>
     <string name="skill_cancel_start_over">OK, go ahead</string>
+    <string name="skill_name_weawow">Weawow</string>
+    <string name="skill_sentence_example_weawow">Show me the forecast</string>
+    <string name="skill_weawow_high_low">High %1$d° · Low %2$d°</string>
+    <string name="skill_weawow_precipitation">Precipitation: %1$s</string>
+    <string name="skill_weawow_source">From Weawow</string>
+    <string name="skill_weawow_opening">Opening Weawow</string>
+    <string name="skill_weawow_not_installed">Weawow is not installed</string>
+    <string name="skill_weawow_no_access">This is not from Weawow. To use Weawow, let Holly read notifications: ask her \"what are my notifications\" and follow the instructions</string>
+    <string name="skill_weawow_no_notification">This is not from Weawow. To use Weawow, turn on the ongoing notification in Weawow\'s settings</string>
+    <string name="skill_weawow_not_understood">This is not from Weawow. All I could read in its notification was:\n%1$s</string>
 </resources>

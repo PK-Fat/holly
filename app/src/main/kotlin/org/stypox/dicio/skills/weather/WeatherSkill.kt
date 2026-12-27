@@ -8,6 +8,9 @@ import org.dicio.skill.standard.StandardRecognizerData
 import org.dicio.skill.standard.StandardRecognizerSkill
 import org.stypox.dicio.sentences.Sentences.Weather
 import org.stypox.dicio.skills.weather.WeatherInfo.weatherDataStore
+import org.stypox.dicio.skills.weawow.WeawowNotification
+import org.stypox.dicio.skills.weawow.WeawowOutput
+import org.stypox.dicio.skills.weawow.WeawowText
 import org.stypox.dicio.util.ConnectionUtils
 import org.stypox.dicio.util.StringUtils
 import java.io.FileNotFoundException
@@ -18,8 +21,33 @@ class WeatherSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerDa
     StandardRecognizerSkill<Weather>(correspondingSkillInfo, data) {
 
     override suspend fun generateOutput(ctx: SkillContext, inputData: Weather): SkillOutput {
+        val where = WeawowText.cleanPlace(
+            when (inputData) {
+                is Weather.Current -> inputData.where
+            }
+        )
+        if (!WeawowNotification.isInstalled(ctx.android)) {
+            return getOpenWeatherMapOutput(ctx, where)
+        }
+
+        val result = WeawowNotification.read(ctx.android)
+        if (where != null) {
+            // Weawow only knows about the weather here, but "here" may be the city that was asked
+            val isHere = result is WeawowNotification.Result.Weather &&
+                    result.lines.any { line ->
+                        line.split(',').any { it.trim().equals(where, ignoreCase = true) }
+                    }
+            if (!isHere) return getOpenWeatherMapOutput(ctx, where)
+        }
+        return when (result) {
+            is WeawowNotification.Result.Weather -> WeawowOutput.Weather(result.weather)
+            else -> WeawowOutput.Fallback(getOpenWeatherMapOutput(ctx, where), result)
+        }
+    }
+
+    private suspend fun getOpenWeatherMapOutput(ctx: SkillContext, where: String?): SkillOutput {
         val prefs = ctx.android.weatherDataStore.data.first()
-        val city = getCity(prefs, inputData) ?: return WeatherOutput.Failed(city = "")
+        val city = getCity(prefs, where) ?: return WeatherOutput.Failed(city = "")
 
         val weatherData = try {
             ConnectionUtils.getPageJson(
@@ -56,10 +84,8 @@ class WeatherSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerDa
         )
     }
 
-    private fun getCity(prefs: SkillSettingsWeather, inputData: Weather): String? {
-        var city = when (inputData) {
-            is Weather.Current -> inputData.where
-        }
+    private fun getCity(prefs: SkillSettingsWeather, where: String?): String? {
+        var city = where
 
         if (city.isNullOrEmpty()) {
             city = StringUtils.removePunctuation(prefs.defaultCity.trim { ch -> ch <= ' ' })

@@ -1,0 +1,9 @@
+# Holly: open the forecast in Weawow.
+# "What's the weather" is instead in weather.yml, and is read out loud from Weawow's notification.
+show:
+  - show|open|(pull up) me? the? hourly|weekly|(ten day)? weather|forecast
+  - (what|how is|s)|whats the? hourly|weekly|(ten day)? forecast (look like)? (for? today|tonight|tomorrow|(this|next|the week|weekend))?
+  - (what|how is|s)|whats the? weather (look|looking like)? for? tonight|tomorrow|(this|next|the week|weekend)
+  - (what|how will|(is|s going to))|whats the? weather be? (look|looking like)? for? tonight|tomorrow|(this|next|the week|weekend)
+  - (what|how is|s)|whats the? weather going|gonna to? be? (look|looking? like)? for? today|tonight|tomorrow|(this|next|the week|weekend)
+  - open|show|launch (we|wee|way a|uh? wow)
